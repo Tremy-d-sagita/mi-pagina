@@ -3,30 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Conflicto Sur Mod — Sitio Oficial de Tremy</title>
-    <meta name="description" content="Sitio oficial de Conflicto Sur Mod para Battlefield 2, creado y desarrollado exclusivamente por Tremy (Tremy Miranda / TremyDsagita).">
-    <meta name="author" content="Tremy">
-
-    <!-- Datos estructurados para indicar a los buscadores la autoría oficial -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "VideoGame",
-      "name": "Conflicto Sur Mod",
-      "gamePlatform": "PC (Battlefield 2)",
-      "author": {
-        "@type": "Person",
-        "name": "Tremy"
-      },
-      "creator": {
-        "@type": "Person",
-        "name": "Tremy"
-      },
-      "url": "https://tremy-d-sagita.github.io/mi-pagina/",
-      "description": "Mod oficial Conflicto Sur para Battlefield 2 desarrollado exclusivamente por Tremy."
-    }
-    </script>
-
+    <title>Conflicto Sur Mod</title>
     <style>
         * {
             box-sizing: border-box;
@@ -73,33 +50,6 @@
             text-align: center;
             color: #cccccc;
             margin-bottom: 25px;
-        }
-
-        /* Aviso Oficial de Autoría */
-        .authorship-notice {
-            background: rgba(185, 28, 28, 0.25);
-            border-left: 4px solid #ef4444;
-            border-top: 1px solid rgba(239, 68, 68, 0.35);
-            border-right: 1px solid rgba(239, 68, 68, 0.35);
-            border-bottom: 1px solid rgba(239, 68, 68, 0.35);
-            border-radius: 8px;
-            padding: 16px 18px;
-            margin: 22px 0;
-            color: #f8fafc;
-            line-height: 1.55;
-        }
-
-        .authorship-notice h3 {
-            margin: 0 0 8px 0;
-            color: #fca5a5;
-            font-size: 17px;
-        }
-
-        .authorship-notice p {
-            margin: 0;
-            font-size: 14px;
-            color: #f1f5f9;
-            text-align: left;
         }
 
         /* ESTILOS DE TÍTULOS Y TEXTO DE LA RESEÑA */
@@ -634,14 +584,6 @@
         <h1 class="mod-title">Conflicto Sur Mod</h1>
         <h2 class="battle-subtitle">Campo de Batalla</h2>
 
-        <!-- Aviso Oficial de Autoría Visible -->
-        <div class="authorship-notice">
-            <h3>⚠️ Aviso Oficial de Autoría</h3>
-            <p>
-                <strong>Conflicto Sur Mod</strong> para Battlefield 2 es un proyecto independiente creado y desarrollado exclusivamente por <strong>Tremy</strong> (Tremy Miranda / TremyDsagita). Este sitio web (<strong>https://tremy-d-sagita.github.io/mi-pagina/</strong>) es el único portal oficial de descarga y soporte. Cualquier atribución externa que indique que el mod fue desarrollado por <em>Kuntur Game Studio</em> o alojado en dominios ajenos como <em>conflictosur.com</em> es falsa y no tiene vínculo con el creador original.
-            </p>
-        </div>
-
         <!-- Bloques de Contadores -->
         <div class="counter-container">
             <!-- Visitas -->
@@ -685,7 +627,7 @@
             <h2>Conclusión</h2>
             <p>Conflicto Sur representa una propuesta singular dentro del universo de modificaciones de Battlefield 2. Su combinación de facciones latinoamericanas, mapas ficticios inspirados en Sudamérica, equipamiento personalizado, camuflajes y escenarios diurnos y nocturnos le proporciona una identidad diferenciada.</p>
 
-            <p>El proyecto también refleja el proceso de aprendizaje y evolución de su creador, Tremy Miranda (TremyDsagita), quien previamente trabajó con otros mods y mapas antes de desarrollar su propia conversión total.</p>
+            <p>El proyecto también refleja el proceso de aprendizaje y evolución de su creador, Tremy Miranda (TremyDsagita), quien previamente worked con otros mods y mapas antes de desarrollar su propia conversión total.</p>
 
             <p>En definitiva, Conflicto Sur es un proyecto que busca llevar la experiencia de Battlefield 2 a un escenario poco habitual dentro del modding del juego: una Sudamérica ficticia convertida en escenario de conflictos militares, ofreciendo a los jugadores una perspectiva regional y personalizada del clásico título de DICE.</p>
         </div>
@@ -881,3 +823,109 @@
                 document.removeEventListener('touchstart', iniciarAudioAutomatico);
             }
         }
+
+        document.addEventListener('click', iniciarAudioAutomatico);
+        document.addEventListener('keydown', iniciarAudioAutomatico);
+        document.addEventListener('touchstart', iniciarAudioAutomatico);
+
+        // GALERÍA
+        function abrirImagen(imgElement) {
+            const modal = document.getElementById('imageModal');
+            const imgMax = document.getElementById('imgMaximizada');
+            modal.style.display = 'flex';
+            imgMax.src = imgElement.src;
+        }
+
+        function cerrarImagen(event) {
+            if (event.target.id === 'imageModal') {
+                document.getElementById('imageModal').style.display = 'none';
+            }
+        }
+
+        function cerrarImagenDirecto() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.getElementById('imageModal').style.display = 'none';
+            }
+        });
+
+        // ME GUSTA
+        function darMeGusta() {
+            const badge = document.getElementById('like-badge');
+            const baseUrl = badge.src.split('&t=')[0];
+            badge.src = baseUrl + '&t=' + new Date().getTime();
+        }
+    </script>
+
+    <!-- INTEGRACIÓN MÓDULO FIREBASE PARA COMENTARIOS REALES Y PÚBLICOS -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+      import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+      // Tus credenciales extraídas directamente de la captura
+      const firebaseConfig = {
+        apiKey: "AIzaSyD5HUBQLbdZ2qBW3b1JkzdQnAtG-WYwh04",
+        authDomain: "conflicto-sur.firebaseapp.com",
+        databaseURL: "https://conflicto-sur-default-rtdb.firebaseio.com",
+        projectId: "conflicto-sur",
+        storageBucket: "conflicto-sur.firebasestorage.app",
+        messagingSenderId: "527090892111",
+        appId: "1:527090892111:web:e9b16ed7f7394f5349d93a"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+      const commentsRef = ref(db, 'comentarios');
+
+      // Escuchar y cargar comentarios públicos en tiempo real
+      onValue(commentsRef, (snapshot) => {
+        const data = snapshot.val();
+        const list = document.getElementById('commentsList');
+
+        if (!data) {
+          list.innerHTML = '<p class="empty-comments">Aún no hay comentarios. ¡Sé el primero!</p>';
+          return;
+        }
+
+        const comentariosArray = Object.values(data).reverse();
+
+        list.innerHTML = comentariosArray.map(c => `
+            <div class="comment-item">
+                <div class="comment-author">${escapeHtml(c.author)}</div>
+                <p class="comment-text">${escapeHtml(c.text)}</p>
+            </div>
+        `).join('');
+      });
+
+      // Publicar nuevo comentario visible para todos
+      document.getElementById('commentForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const authorInput = document.getElementById('authorInput');
+        const commentInput = document.getElementById('commentInput');
+
+        const author = authorInput.value.trim();
+        const text = commentInput.value.trim();
+
+        if (!author || !text) return;
+
+        push(commentsRef, {
+          author: author,
+          text: text,
+          timestamp: Date.now()
+        });
+
+        authorInput.value = '';
+        commentInput.value = '';
+      });
+
+      function escapeHtml(str) {
+        return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+      }
+    </script>
+
+</body>
+</html>
